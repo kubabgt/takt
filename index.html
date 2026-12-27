@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Takt: studio muzyczne w przeglądarce</title>
+<meta name="description" content="Układaj perkusję, bas i melodię na siatce szesnastu kroków. Zapisz utwór do WAV albo wyślij go jako link.">
+<meta property="og:title" content="Takt: studio muzyczne w przeglądarce">
+<meta property="og:description" content="Perkusja, bas i melodia na siatce. Eksport do WAV i utwór w linku.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23ffc62e'/><g fill='%23191510'><rect x='5' y='5' width='10' height='10' rx='2'/><rect x='17' y='17' width='10' height='10' rx='2'/></g><rect x='17' y='5' width='10' height='10' rx='2' fill='%23e0341b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>Takt</h1>
+  <button id="play" class="play">Graj</button>
+  <label>Utwór <select id="preset"></select></label>
+  <label>Tempo <input id="bpm" type="number" min="60" max="200"></label>
+  <label>Tonacja <select id="root"></select></label>
+  <label>Skala <select id="scale"></select></label>
+  <div class="right"><button id="undo">Cofnij</button><button id="share">Kopiuj link</button><button id="wav">Pobierz WAV</button></div>
+</header>
+<main>
+  <section class="song" aria-label="Układ utworu">
+    <div class="pats" id="pats" role="group" aria-label="Edytowany wzorzec"></div>
+    <div class="order" id="order" role="group" aria-label="Kolejność wzorców"></div>
+    <label class="chk"><input type="checkbox" id="loop"> Zapętl edytowany wzorzec</label>
+  </section>
+  <section><h2>Perkusja</h2><div class="grid" id="drums"></div></section>
+  <div class="two">
+    <section><h2>Bas</h2><div class="grid" id="bass"></div></section>
+    <section><h2>Melodia</h2><div class="grid" id="lead"></div></section>
+  </div>
+  <section class="mixer" aria-label="Mikser"><div id="faders"></div><div id="fx"></div></section>
+</main>
+<p id="toast" role="status"></p>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
